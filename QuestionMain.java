@@ -33,6 +33,11 @@ public class QuestionMain {
         do {
             System.out.println("\nThink of an object. I will try to guess it.");
             game.askQuestions();
+            boolean undo = game.yesTo("Would you like to undo your last learning operation");
+            if(undo)
+            {
+                game.undo();
+            }
             save(game, file);
             again = game.yesTo("Would you like to play again");
         } while (again);

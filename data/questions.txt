@@ -1,2 +1,44 @@
-A.
-Computer
+Q: 
+is your object a color?
+Q: 
+Is your object a shade of pink?
+A: 
+magenta
+Q: 
+Is your object a color that can't be made naturally in nature?
+A: 
+blue
+A: 
+orange
+Q: 
+Is your object school related?
+Q: 
+Can you write with your object?
+Q: 
+Does your object have ink?
+A: 
+pen
+A: 
+Pencil
+A: 
+backpack
+Q: 
+Is your object a mobile device?
+Q: 
+Is your object headphone related?
+A: 
+airpods
+A: 
+phone
+Q: 
+Is your object a food?
+Q: 
+Is your object italian?
+A: 
+pizza
+Q: 
+is your object a fruit?
+A: 
+apple
+A: 
+burger

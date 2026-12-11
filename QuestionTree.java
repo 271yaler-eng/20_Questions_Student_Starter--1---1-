@@ -7,8 +7,9 @@ import java.util.Stack;
  * YES is the left branch; NO is the right branch.
  * This is NOT a binary search tree: there is no < or > ordering rule.
  */
-public class QuestionTree {
+public class QuestionTree{
     private QuestionNode root;
+    private Stack<UndoRecord> undoStack = new Stack<>();
     private final Scanner console;
 
     public QuestionTree(Scanner console) {
@@ -33,6 +34,33 @@ public class QuestionTree {
             String answer = console.nextLine().trim();
             if (!answer.isEmpty()) return answer;
             System.out.println("Please enter some text.");
+        }
+    }
+
+    public void undo()
+    {
+        if(!undoStack.isEmpty())
+        {
+            UndoRecord undo = undoStack.pop();
+            if(undo.wasRoot)
+            {
+                root = undo.oldLeaf;
+            }
+            else if(!undo.wasRoot)
+            {
+                if(undo.wasYes)
+                {
+                    undo.parent.yes = undo.oldLeaf;
+                }
+                else
+                {
+                    undo.parent.no = undo.oldLeaf;
+                }
+            }
+        }
+        else
+        {
+            System.out.println("There are no learning operations to undo.");
         }
     }
 
@@ -86,6 +114,7 @@ public class QuestionTree {
         {
             replaced = learn(current);
             reconnect = true;
+            undoStack.push(new UndoRecord(parent, current, parent == null, yes));
         }
 
         if(reconnect && parent == null)
@@ -189,6 +218,34 @@ public class QuestionTree {
      * Print each tag and text on a separate line; no blank lines.
      */
     private void writeNode(PrintStream out, QuestionNode node) {
+        Stack<QuestionNode> questions = new Stack<>();
+        QuestionNode current = null;
+        if(node != null)
+        {
+            questions.push(node);
+        }
+        while(!questions.isEmpty())
+        {
+            current = questions.pop();
+            if(current.isLeaf())
+            {
+                out.println("A: ");
+                out.println(current.text);
+            }
+            else
+            {
+                out.println("Q: ");
+                out.println(current.text);
+                if(current.no != null)
+                {
+                    questions.push(current.no);
+                }
+                if(current.yes != null)
+                {
+                    questions.push(current.yes);
+                }
+            }
+        }
         // YOUR CODE HERE: iterative preorder using a stack.
     }
 
