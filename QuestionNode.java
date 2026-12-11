@@ -11,6 +11,8 @@ public class QuestionNode {
     // TODO 1A: Store text. A new node should start with no children.
     public QuestionNode(String text) {
         this.text = text;
+        yes = null;
+        no = null;
     }
 
     // TODO 1B: Return true when this is an answer node (no children).

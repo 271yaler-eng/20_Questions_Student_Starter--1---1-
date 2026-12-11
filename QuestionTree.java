@@ -50,13 +50,58 @@ public class QuestionTree {
      *   IMPORTANT: When parent == null, replace root instead.
      */
     public void askQuestions() {
-        QuestionNode parent = root;
+        QuestionNode parent = null;
         QuestionNode current = root;
+        boolean yes = false;
+        QuestionNode replaced = null;
+        boolean reconnect = false;
         
 
-        while(!next.isLeaf())
+        while(!current.isLeaf())
         {
-            next
+            System.out.println("Question: " + current.text);
+
+            boolean answer = yesTo(current.text);
+            if(answer)
+            {
+                parent = current;
+                current = current.yes;
+                yes = true;
+            }
+            else
+            {
+                parent = current;
+                current = current.no;
+                yes = false;
+            }
+        }
+        String prompt = "Is your object " + current.text + "?";
+        boolean correct = yesTo(prompt);
+        if(correct)
+        {
+            System.out.println("Success!!");
+            reconnect = false;
+        }
+        else if(!correct)
+        {
+            replaced = learn(current);
+            reconnect = true;
+        }
+
+        if(reconnect && parent == null)
+        {
+            root = replaced;
+        }
+        else if(reconnect && parent != null)
+        {
+            if(yes)
+            {
+                parent.yes = replaced;
+            }
+            else if(!yes)
+            {
+                parent.no = replaced;
+            }
         }
         // YOUR CODE HERE
     }
@@ -72,10 +117,21 @@ public class QuestionTree {
         String question = readNonEmpty("Give a yes/no question that distinguishes "
                 + newAnswer + " from " + oldLeaf.text + ": ");
         boolean newAnswerIsYes = yesTo("For " + newAnswer + ", is the answer YES");
-
+        QuestionNode a = new QuestionNode(newAnswer);
+        QuestionNode q = new QuestionNode(question);
+        if(newAnswerIsYes)
+        {
+            q.yes = a;
+            q.no = oldLeaf;
+        }
+        else
+        {
+            q.yes = oldLeaf;
+            q.no = a;
+        }
         // YOUR CODE HERE: create the new answer leaf and question node,
         // attach both children in the correct order, return the question node.
-        return null; // REPLACE THIS LINE
+        return q; // REPLACE THIS LINE
     }
 
     // PROVIDED: restore a previous game from a preorder text file.
