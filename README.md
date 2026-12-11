@@ -31,7 +31,8 @@ automatic save will overwrite your changes. Keep your **final learned tree**
 Explain how you (1) traverse the YES/NO branches, (2) use the
 question node returned by `learn(oldLeaf)` to replace a leaf at root or via
 its parent, and (3) save nodes in preorder using `Stack<QuestionNode>`.
-I traverse the YES/NO branches iteratively until I encouter a leaf, or if the only node in the binary decision tree is the root. While the current node that I'm at is not a traversal, I ask a question, and based on the answer being 'y' or 'n', I assign the parent node to the current node, I change the current node to either the yes node or no node, and then I set a boolean variable to true or false depending on if the new node I'm traversing to is the yes or no node of the current node. 
+1. I traverse the YES/NO branches iteratively until I encouter a leaf, or if the only node in the binary decision tree is the root. While the current node that I'm at is not a traversal, I ask a question, and based on the answer being 'y' or 'n', I assign the parent node to the current node, I change the current node to either the yes node or no node, and then I set a boolean variable to true or false depending on if the new node I'm traversing to is the yes or no node of the current node. 
+2. If the leaf node is not the object you're thinking of, learn(current) is called, the user enters a new question, and that is assigned to an individual questionNode, and the replacement boolean is set to true. After that, if the reconnect boolean is true, and if the current node is the root, then the root gets changed to the individual questionNode. 
 
 ## Testing performed
 List at least FIVE actual manual tests, what you expected, and what happened.
