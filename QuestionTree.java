@@ -87,8 +87,6 @@ public class QuestionTree{
 
         while(!current.isLeaf())
         {
-            System.out.println("Question: " + current.text);
-
             boolean answer = yesTo(current.text);
             if(answer)
             {
